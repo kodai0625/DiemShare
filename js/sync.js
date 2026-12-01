@@ -17,6 +17,10 @@
 
   function enabled() { return !!url() && !!pin(); }
 
+  /** 電波が無いとはっきり分かるとき（iPhone が「圏外・機内モード」と言っているとき）。
+      送れなくても入力は端末に残るので、エラーではなく「電波なし」として扱う（2026-12-01） */
+  function offline() { return global.navigator && global.navigator.onLine === false; }
+
   function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
 
   /* ★Google の Apps Script は、受け口が動いたあと返事を受け取る段（script.googleusercontent.com）で、
@@ -111,6 +115,7 @@
     state: function () {
       var m = Store.meta();
       if (!enabled()) return { kind: 'off', pending: m.outbox.length };
+      if (offline()) return { kind: 'offline', pending: m.outbox.length };
       if (busy) return { kind: 'busy', pending: m.outbox.length };
       if (Sync.lastError) return { kind: 'error', pending: m.outbox.length, message: Sync.lastError };
       if (m.outbox.length) return { kind: 'pending', pending: m.outbox.length };
@@ -122,6 +127,11 @@
     /** 送って受け取る。手で押したときは force=true */
     run: function (force) {
       if (!enabled()) return Promise.resolve({ skipped: 'off' });
+      if (offline()) {
+        Sync.onChange && Sync.onChange();
+        if (force) return Promise.reject(new Error('電波がありません。つながったら自動で送ります'));
+        return Promise.resolve({ skipped: 'offline' });
+      }
       if (busy) return Promise.resolve({ skipped: 'busy' });
       busy = true;
       Sync.onChange && Sync.onChange();
@@ -170,6 +180,7 @@
       var sec = (global.APP && APP.autoSyncSec) || 60;
       timer = setInterval(function () { Sync.run(false); }, sec * 1000);
       global.addEventListener('online', function () { Sync.run(false); });
+      global.addEventListener('offline', function () { Sync.onChange && Sync.onChange(); });
       global.addEventListener('visibilitychange', function () {
         if (!document.hidden) Sync.run(false);
       });

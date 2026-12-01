@@ -106,6 +106,7 @@ body{background:var(--ground), var(--paper)}
 .syncbar.pending{background:rgba(230,190,90,.16); box-shadow:inset 0 0 0 1px rgba(233,202,143,.85); color:#f1d593}
 .syncbar.error{background:linear-gradient(180deg,#d4685c,#ad4a40); box-shadow:0 0 0 2px rgba(240,140,130,.28); color:#fff}
 .syncbar.off{color:rgba(239,230,210,.6)}
+.syncbar.offline{color:rgba(239,230,210,.82); box-shadow:inset 0 0 0 1px rgba(239,230,210,.32)}
 .gear{background:rgba(255,255,255,.07); box-shadow:inset 0 0 0 1px rgba(203,166,101,.55); color:#efe6d2}
 .gear.on{background:var(--gold-grad); color:var(--navy); box-shadow:0 0 0 2px rgba(203,166,101,.25)}
 

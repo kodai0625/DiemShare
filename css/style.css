@@ -81,6 +81,7 @@ button{cursor:pointer}
 .syncbar.pending{background:rgba(230,190,90,.3); color:#ffe2a0}
 .syncbar.error{background:#c9574c; color:#fff}
 .syncbar.off{color:rgba(242,239,232,.7)}
+.syncbar.offline{color:rgba(242,239,232,.85)}      /* 電波なし：エラーではないので赤くしない */
 .syncbar.busy svg{animation:pb-spin 1s linear infinite}
 @keyframes pb-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.syncbar.busy svg{animation:none}}
